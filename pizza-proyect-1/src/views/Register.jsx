@@ -16,7 +16,7 @@ export function Register() {
           <label htmlFor="password">Contraseña</label>
           <input id="password" name="password" type="password" placeholder="********" />
         </div>
-        <button type="submit">Registrar</button>
+        <button className="btn-register" type="submit">Registrar</button>
       </form>
     </main>
   )

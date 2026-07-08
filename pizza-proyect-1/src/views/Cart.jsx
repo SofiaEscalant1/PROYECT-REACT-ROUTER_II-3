@@ -1,15 +1,23 @@
+import { Link } from 'react-router-dom'
 import { formatNumber } from '../utils/formatPrice'
+import { useContext } from 'react';
+import { UserContext } from '../context/UserContext';
 
 export function Cart() {
+  const { token } = useContext(UserContext);
+
   return (
     <main className="container py-4">
       <h1>Carrito</h1>
-      <p>Aquí irán los productos añadidos al carrito.</p>
+      <p>¡Añade una pizza al carrito!</p>
+      <p>{token ? 'Puedes pagar cuando tengas productos en el carrito.' : 'Debes iniciar sesión para pagar.'}</p>
     </main>
   )
 }
 
-export function CardPizza({ name, price, ingredients, img }) {
+export function CardPizza({ id, name, price, ingredients, img }) {
+  const { token } = useContext(UserContext);
+
   return (
     <div className="card h-100 shadow-sm">
       <img src={img} className="card-img-top" alt={name} />
@@ -20,8 +28,15 @@ export function CardPizza({ name, price, ingredients, img }) {
         <div className="mt-auto">
           <h4 className="fw-bold">Precio: ${formatNumber(price)}</h4>
           <div className="d-flex justify-content-between gap-2 mt-3">
-            <button type="button" className="btn btn-outline-secondary flex-grow-1">Ver Más 👀</button>
-            <button type="button" className="btn btn-dark flex-grow-1">Añadir 🛒</button>
+            <Link to={`/pizza/${id}`} className="btn btn-outline-secondary flex-grow-1 text-center">Ver Más 👀</Link>
+
+            <button
+              type="button"
+              className="btn btn-dark flex-grow-1"
+              disabled={!token}
+            >
+              Pagar 🛒
+            </button>
           </div>
         </div>
       </div>

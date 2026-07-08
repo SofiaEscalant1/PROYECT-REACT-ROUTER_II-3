@@ -1,6 +1,10 @@
-import { useState } from "react"
+import { useState, useContext } from "react"
+import { useNavigate } from 'react-router-dom'
+import { UserContext } from '../context/UserContext'
 
 export const FormularioMUI = ({ usuarios, setUsuarios }) => {
+  const { login } = useContext(UserContext)
+  const navigate = useNavigate()
   const [fullName, setFullName] = useState({
     id: "",
     nombre: "",
@@ -9,7 +13,7 @@ export const FormularioMUI = ({ usuarios, setUsuarios }) => {
   })
   const [error, setError] = useState(false)
   const [emailError, setEmailError] = useState(false)
-  // funcion para 
+
   const handleSubmit = (e) => {
     e.preventDefault()
 
@@ -43,6 +47,13 @@ export const FormularioMUI = ({ usuarios, setUsuarios }) => {
 
     const id = crypto.randomUUID()
     setUsuarios((prev) => [...prev, { ...fullName, id }])
+
+    login({
+      name: fullName.nombre,
+      email: fullName.email
+    })
+
+    navigate('/')
 
     setFullName({
       id: "",
@@ -106,7 +117,7 @@ export const FormularioMUI = ({ usuarios, setUsuarios }) => {
 
       <button
         type="submit"
-        className="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700"
+        className="bg-blue-600 text-slate-900 rounded px-4 py-2 hover:bg-blue-700"
       >
         Enviar
       </button>
